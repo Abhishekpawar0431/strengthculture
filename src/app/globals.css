@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --header-h: 4.5rem;
+  }
+  html {
+    background: #080808;
+    scroll-padding-top: var(--header-h);
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  body {
+    @apply bg-ink font-sans text-white antialiased;
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: #ffffff; color: #080808; }
+  :focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+}
+
+@layer components {
+  .shell { @apply mx-auto w-full max-w-site px-5 sm:px-8 lg:px-12; }
+
+  /* Small uppercase identifier used for nav and section labels */
+  .label { @apply font-sans text-label font-semibold uppercase text-mute; }
+
+  .display { @apply font-display font-extrabold uppercase leading-[0.86] tracking-[-0.005em]; }
+
+  /* Section heading scale — deliberately varies per section */
+  .h-xl { font-size: clamp(3rem, 8.5vw, 8.75rem); }
+  .h-lg { font-size: clamp(2.5rem, 6vw, 5.75rem); }
+  .h-md { font-size: clamp(2rem, 4vw, 3.5rem); }
+
+  .btn {
+    @apply inline-flex min-h-[3rem] items-center justify-center gap-2.5 px-6 text-[0.8rem] font-semibold uppercase tracking-[0.12em] transition-colors duration-200;
+    border-radius: 2px;
+  }
+  .btn-primary { @apply border border-white bg-white text-ink hover:bg-transparent hover:text-white; }
+  .btn-outline { @apply border border-white/35 text-white hover:border-white hover:bg-white hover:text-ink; }
+  .btn-quiet { @apply px-0 text-white underline decoration-white/30 underline-offset-[6px] hover:decoration-white; }
+
+  .field {
+    @apply block w-full border-0 border-b border-rule bg-transparent px-0 py-3 text-base text-white placeholder:text-dim transition-colors;
+    border-radius: 0;
+  }
+  .field:focus { @apply border-white outline-none ring-0; }
+  .field[aria-invalid="true"] { @apply border-[#ff6b5a]; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,221 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { enquirySchema, enquiryToText, interestOptions, type Enquiry, type EnquiryField } from "@/lib/enquiry";
+import { INTEREST_EVENT } from "@/lib/interest";
+import { hasWhatsApp, whatsappLink } from "@/lib/whatsapp";
+import { cn } from "@/lib/cn";
+import { site } from "@/config/site";
+
+type Status =
+  | { kind: "idle" }
+  | { kind: "sending" }
+  | { kind: "sent" }
+  | { kind: "whatsapp"; link: string }
+  | { kind: "error"; message: string };
+
+const empty: Enquiry = { name: "", phone: "", email: "", interest: "General enquiry", message: "", company: "" };
+
+type Errors = Partial<Record<EnquiryField, string>>;
+
+function validate(values: Enquiry): Errors {
+  const result = enquirySchema.safeParse(values);
+  if (result.success) return {};
+  const errors: Errors = {};
+  for (const issue of result.error.issues) {
+    const key = issue.path[0] as EnquiryField;
+    if (!errors[key]) errors[key] = issue.message;
+  }
+  return errors;
+}
+
+export function EnquiryForm() {
+  const [values, setValues] = useState<Enquiry>(empty);
+  const [errors, setErrors] = useState<Errors>({});
+  const [touched, setTouched] = useState<Partial<Record<EnquiryField, boolean>>>({});
+  const [status, setStatus] = useState<Status>({ kind: "idle" });
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // Program and membership buttons elsewhere on the page preselect "Interested in".
+  useEffect(() => {
+    const onInterest = (e: Event) => {
+      const value = (e as CustomEvent<string>).detail;
+      if ((interestOptions as readonly string[]).includes(value)) {
+        setValues((v) => ({ ...v, interest: value }));
+      }
+    };
+    window.addEventListener(INTEREST_EVENT, onInterest);
+    return () => window.removeEventListener(INTEREST_EVENT, onInterest);
+  }, []);
+
+  const set = (field: EnquiryField) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    const next = { ...values, [field]: e.target.value };
+    setValues(next);
+    if (touched[field]) setErrors(validate(next));
+  };
+
+  const blur = (field: EnquiryField) => () => {
+    setTouched((t) => ({ ...t, [field]: true }));
+    setErrors(validate(values));
+  };
+
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    const found = validate(values);
+    setErrors(found);
+    setTouched({ name: true, phone: true, email: true, interest: true, message: true });
+    if (Object.keys(found).length) {
+      const first = Object.keys(found)[0];
+      formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+      return;
+    }
+
+    setStatus({ kind: "sending" });
+    try {
+      const res = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; code?: string };
+
+      if (res.ok && data.ok) {
+        setStatus({ kind: "sent" });
+        setValues(empty);
+        setTouched({});
+        return;
+      }
+
+      // No form inbox configured (or delivery failed): hand over to WhatsApp if available.
+      if ((data.code === "not_configured" || data.code === "delivery_failed") && hasWhatsApp) {
+        const link = whatsappLink(enquiryToText(values))!;
+        setStatus({ kind: "whatsapp", link });
+        window.open(link, "_blank", "noopener,noreferrer");
+        return;
+      }
+
+      setStatus({
+        kind: "error",
+        message:
+          data.code === "invalid"
+            ? "Some details need fixing. Check the highlighted fields and send again."
+            : site.contact.phone
+              ? `Your enquiry couldn't be sent from the website right now. Please call ${site.contact.phone}, or try again in a few minutes.`
+              : "Your enquiry couldn't be sent from the website right now. Please try again in a few minutes.",
+      });
+    } catch {
+      setStatus({ kind: "error", message: "No connection. Check your internet and send again." });
+    }
+  }
+
+  if (status.kind === "sent") {
+    return (
+      <div role="status" className="mt-10 border-t-2 border-white pt-6">
+        <p className="font-display text-3xl font-extrabold uppercase">Enquiry sent</p>
+        <p className="mt-3 text-mute">Thanks — we&apos;ve got your details and will be in touch soon.</p>
+        <button type="button" onClick={() => setStatus({ kind: "idle" })} className="btn btn-quiet mt-6 min-h-0">
+          Send another enquiry
+        </button>
+      </div>
+    );
+  }
+
+  const fieldProps = (field: EnquiryField) => ({
+    id: `enquiry-${field}`,
+    name: field,
+    value: values[field] ?? "",
+    onChange: set(field),
+    onBlur: blur(field),
+    "aria-invalid": touched[field] && errors[field] ? true : undefined,
+    "aria-describedby": touched[field] && errors[field] ? `enquiry-${field}-error` : undefined,
+  });
+
+  const ErrorText = ({ field }: { field: EnquiryField }) =>
+    touched[field] && errors[field] ? (
+      <p id={`enquiry-${field}-error`} className="mt-2 text-sm text-[#ff8a7a]">
+        {errors[field]}
+      </p>
+    ) : null;
+
+  const Label = ({ field, children, optional }: { field: EnquiryField; children: string; optional?: boolean }) => (
+    <label htmlFor={`enquiry-${field}`} className="label flex justify-between text-white/70">
+      {children}
+      {optional && <span className="normal-case tracking-normal text-dim">Optional</span>}
+    </label>
+  );
+
+  return (
+    <form ref={formRef} noValidate onSubmit={onSubmit} className="mt-10 space-y-8">
+      <div className="grid gap-8 sm:grid-cols-2">
+        <div>
+          <Label field="name">Your name</Label>
+          <input {...fieldProps("name")} type="text" autoComplete="name" className="field" required />
+          <ErrorText field="name" />
+        </div>
+        <div>
+          <Label field="phone">Phone</Label>
+          <input {...fieldProps("phone")} type="tel" inputMode="tel" autoComplete="tel" className="field" required />
+          <ErrorText field="phone" />
+        </div>
+      </div>
+
+      <div>
+        <Label field="email" optional>
+          Email
+        </Label>
+        <input {...fieldProps("email")} type="email" autoComplete="email" className="field" />
+        <ErrorText field="email" />
+      </div>
+
+      <div>
+        <Label field="interest">Interested in</Label>
+        <select {...fieldProps("interest")} className="field appearance-none bg-[length:12px] bg-[right_0.25rem_center] bg-no-repeat pr-8 [background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 8%22><path d=%22M1 1l5 5 5-5%22 fill=%22none%22 stroke=%22%23A1A1AA%22 stroke-width=%221.5%22/></svg>')]">
+          {interestOptions.map((o) => (
+            <option key={o} value={o} className="bg-coal">
+              {o}
+            </option>
+          ))}
+        </select>
+        <ErrorText field="interest" />
+      </div>
+
+      <div>
+        <Label field="message" optional>
+          Message
+        </Label>
+        <textarea
+          {...fieldProps("message")}
+          rows={4}
+          className="field resize-y"
+          placeholder="Your goals, experience, or the best time to call you"
+        />
+        <ErrorText field="message" />
+      </div>
+
+      {/* Honeypot — hidden from people and assistive tech */}
+      <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor="enquiry-company">Company</label>
+        <input id="enquiry-company" name="company" tabIndex={-1} autoComplete="off" value={values.company ?? ""} onChange={set("company")} />
+      </div>
+
+      <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
+        <button type="submit" disabled={status.kind === "sending"} className={cn("btn btn-primary", status.kind === "sending" && "opacity-70")}>
+          {status.kind === "sending" ? "Sending…" : "Send enquiry"}
+        </button>
+        <p className="text-xs text-dim">We only use your details to reply to this enquiry.</p>
+      </div>
+
+      <div aria-live="polite">
+        {status.kind === "whatsapp" && (
+          <p className="border-l-2 border-white pl-4 text-sm text-white/85">
+            Your enquiry is ready in WhatsApp — press send there to reach us.{" "}
+            <a href={status.link} target="_blank" rel="noopener noreferrer" className="underline decoration-white underline-offset-4">
+              Open WhatsApp again
+            </a>
+          </p>
+        )}
+        {status.kind === "error" && <p className="border-l-2 border-[#ff6b5a] pl-4 text-sm text-[#ffb3a8]">{status.message}</p>}
+      </div>
+    </form>
+  );
+}
