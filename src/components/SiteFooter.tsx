@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { nav } from "@/config/content";
 import { site } from "@/config/site";
+import { cn } from "@/lib/cn";
 import { whatsappLink } from "@/lib/whatsapp";
 import { addressIsComplete, addressLines } from "@/lib/business";
 import { Wordmark } from "./Wordmark";
@@ -12,7 +13,7 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-rule bg-coal pb-28 pt-20 md:pb-10">
+    <footer className={cn("border-t border-rule pb-28 pt-20 md:pb-10", site.showPhotos ? "bg-coal" : "bg-ink")}>
       <div className="shell">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">

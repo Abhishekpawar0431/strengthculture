@@ -1,9 +1,37 @@
 import Image from "next/image";
 import { whyUs } from "@/config/content";
-import { images } from "@/config/site";
+import { images, site } from "@/config/site";
 import { SectionLabel } from "./ui/SectionLabel";
 
+/** No-photo layout: the one white section on the page, strong type and thin rules. */
+function WhyUsText() {
+  return (
+    <section aria-labelledby="why-title" className="on-light bg-white py-24 text-ink md:py-36">
+      <div className="shell">
+        <SectionLabel className="text-ink/60" lineClassName="bg-ink">
+          Why choose us
+        </SectionLabel>
+        <h2 id="why-title" className="display h-lg mt-7 max-w-[16ch]">
+          {whyUs.heading}
+        </h2>
+
+        <ul className="mt-16 border-t-2 border-ink md:mt-20">
+          {whyUs.points.map((point) => (
+            <li key={point.title} className="grid gap-3 border-b border-ink/15 py-7 md:grid-cols-12 md:items-baseline md:gap-8 md:py-9">
+              <h3 className="font-display text-[clamp(1.9rem,3.4vw,3.1rem)] font-extrabold uppercase leading-[0.95] md:col-span-6">
+                {point.title}
+              </h3>
+              <p className="max-w-[46ch] text-[1.02rem] leading-relaxed text-ink/70 md:col-span-5 md:col-start-8">{point.detail}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 export function WhyUs() {
+  if (!site.showPhotos) return <WhyUsText />;
   return (
     <section aria-labelledby="why-title" className="bg-coal">
       {/* Full-bleed image band with the heading set into it */}

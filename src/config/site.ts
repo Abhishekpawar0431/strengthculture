@@ -52,6 +52,7 @@ type SiteConfig = {
   social: { label: string; href: string }[];
   established: string;
   demoMode: boolean;
+  showPhotos: boolean;
 };
 
 /** Live site URL: NEXT_PUBLIC_SITE_URL, else the Vercel production domain, else localhost. */
@@ -140,6 +141,15 @@ export const site: SiteConfig = {
    * Set to false only once the gym has approved the site as its official one.
    */
   demoMode: true,
+
+  /**
+   * Photo layouts. false = a type-only design with no images anywhere: the hero
+   * uses a drawn barbell plate, sections use text layouts and the gallery is
+   * hidden. Set to true once real photos are in /public/images to bring back the
+   * photo layouts (hero image, About images, program photos, the "Why choose us"
+   * band, gallery and trainer photos).
+   */
+  showPhotos: false,
 };
 
 /* ── Membership ─────────────────────────────────────────────────────────────

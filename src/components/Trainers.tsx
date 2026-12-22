@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { publishedTrainers as trainers } from "@/lib/business";
+import { site } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { SectionLabel } from "./ui/SectionLabel";
 
@@ -30,6 +31,7 @@ export function Trainers() {
           {trainers.map((t, i) => (
             <li key={`${t.role}-${i}`} className={cn("group", i === 1 && "lg:mt-24", i === 2 && "lg:mt-10")}>
               <article>
+                {site.showPhotos && (
                 <div className="relative aspect-[4/5] overflow-hidden bg-coal">
                   <Image
                     src={t.image.src}
@@ -39,7 +41,8 @@ export function Trainers() {
                     className="object-cover grayscale transition-[filter,transform] duration-700 ease-out group-hover:scale-[1.03] group-hover:grayscale-0"
                   />
                 </div>
-                <div className="mt-5 flex items-start justify-between gap-4 border-t border-rule pt-4">
+                )}
+                <div className={cn("flex items-start justify-between gap-4 border-t border-rule pt-4", site.showPhotos && "mt-5")}>
                   <div>
                     <p className="label text-white/70">{t.role}</p>
                     <h3 className="mt-2 font-display text-[2rem] font-extrabold uppercase leading-none">{t.name}</h3>

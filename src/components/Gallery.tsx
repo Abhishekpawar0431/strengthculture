@@ -20,7 +20,10 @@ const sizes = [
   "(min-width: 768px) 32vw, 100vw",
 ];
 
+/** Photos only: the whole section is hidden while showPhotos is false. */
 export function Gallery() {
+  if (!site.showPhotos) return null;
+
   return (
     <section aria-labelledby="gallery-title" className="border-t border-rule bg-ink py-24 md:py-32">
       <div className="shell">

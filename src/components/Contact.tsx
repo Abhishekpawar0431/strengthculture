@@ -1,5 +1,6 @@
 import { MapPin } from "lucide-react";
 import { site } from "@/config/site";
+import { cn } from "@/lib/cn";
 import { whatsappLink } from "@/lib/whatsapp";
 import { addressIsComplete, addressLines, hoursAreComplete, hoursRows } from "@/lib/business";
 import { SectionLabel } from "./ui/SectionLabel";
@@ -32,7 +33,11 @@ export function Contact() {
   const tel = c.phone.replace(/[^\d+]/g, "");
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="border-t border-rule bg-ink pb-24 pt-24 md:pb-32 md:pt-32">
+    <section
+      id="contact"
+      aria-labelledby="contact-title"
+      className={cn("pb-24 pt-24 md:pb-32 md:pt-32", site.showPhotos ? "border-t border-rule bg-ink" : "bg-coal")}
+    >
       <div className="shell">
         <SectionLabel>Contact</SectionLabel>
         <h2 id="contact-title" className="display h-xl mt-7 max-w-[11ch]">
@@ -136,7 +141,7 @@ export function Contact() {
 
           {/* Form */}
           <div className="lg:col-span-6 lg:col-start-7">
-            <div className="bg-coal p-6 sm:p-10">
+            <div className={cn("p-6 sm:p-10", site.showPhotos ? "bg-coal" : "bg-ink")}>
               <h3 className="font-display text-[2rem] font-extrabold uppercase leading-none">Send an enquiry</h3>
               <p className="mt-3 text-sm text-mute">Leave your details and we&apos;ll get back to you.</p>
               {/* Read at build time: after setting ENQUIRY_WEBHOOK_URL in Vercel, redeploy. */}

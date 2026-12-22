@@ -6,13 +6,14 @@ import { useId, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Plus } from "lucide-react";
 import { programs, type Program } from "@/config/content";
+import { site } from "@/config/site";
 import { selectInterest } from "@/lib/interest";
 import { cn } from "@/lib/cn";
 import { SectionLabel } from "./ui/SectionLabel";
 
-function AskLink({ program }: { program: Program }) {
+function AskLink({ program, className = "btn btn-quiet min-h-0 py-1" }: { program: Program; className?: string }) {
   return (
-    <Link href="/#contact" onClick={() => selectInterest(program.name)} className="btn btn-quiet min-h-0 py-1">
+    <Link href="/#contact" onClick={() => selectInterest(program.name)} className={className}>
       Ask about {program.name.toLowerCase()}
     </Link>
   );
@@ -106,10 +107,12 @@ export function Programs() {
                         className="overflow-hidden md:hidden"
                       >
                         <div className="pb-8">
-                          <div className="relative aspect-[16/11] overflow-hidden bg-coal">
-                            <Image src={p.image.src} alt={p.image.alt} fill sizes="100vw" className="object-cover" />
-                          </div>
-                          <p className="mt-5 text-mute">{p.summary}</p>
+                          {site.showPhotos && (
+                            <div className="relative mb-5 aspect-[16/11] overflow-hidden bg-coal">
+                              <Image src={p.image.src} alt={p.image.alt} fill sizes="100vw" className="object-cover" />
+                            </div>
+                          )}
+                          <p className="text-mute">{p.summary}</p>
                           <p className="mt-3 text-sm text-white">
                             <span className="label mr-2 text-white/60">For</span>
                             {p.forWho}
@@ -126,7 +129,33 @@ export function Programs() {
             })}
           </ul>
 
-          {/* Sticky preview panel (desktop) */}
+          {/* Sticky preview panel (desktop): a text panel without photos, the photo panel with them */}
+          {!site.showPhotos ? (
+            <div className="hidden md:col-span-5 md:block">
+              <div aria-live="polite" className="sticky top-[calc(var(--header-h)+2rem)] border-t-2 border-white pt-8">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={current.id}
+                    initial={reduce ? false : { opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={reduce ? undefined : { opacity: 0 }}
+                    transition={{ duration: reduce ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    <p className="label text-white/50">
+                      {String(active + 1).padStart(2, "0")} / {String(programs.length).padStart(2, "0")}
+                    </p>
+                    <h3 className="display mt-5 text-[clamp(2.5rem,3.8vw,3.75rem)]">{current.name}</h3>
+                    <p className="mt-6 max-w-[44ch] text-[1.1rem] leading-relaxed text-white/85">{current.summary}</p>
+                    <p className="mt-8 border-t border-rule pt-5 text-[0.95rem] text-mute">
+                      <span className="label mr-2 text-white/60">For</span>
+                      {current.forWho}
+                    </p>
+                    <AskLink program={current} className="btn btn-outline mt-8" />
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </div>
+          ) : (
           <div className="hidden md:col-span-5 md:block">
             <div className="sticky top-[calc(var(--header-h)+2rem)]">
               <div className="relative aspect-[4/5] overflow-hidden bg-coal">
@@ -169,6 +198,7 @@ export function Programs() {
               </div>
             </div>
           </div>
+          )}
         </div>
       </div>
     </section>

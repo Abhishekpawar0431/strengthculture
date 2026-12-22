@@ -19,7 +19,7 @@ Marketing site for The Strength Culture gym. Built with Next.js 15 (App Router),
 The site is currently a **concept demo** (`demoMode: true`). Before handing it over as the gym's official site:
 
 - [ ] **WhatsApp number:** `NEXT_PUBLIC_WHATSAPP_NUMBER` is set to a demo number (`.env.local`). Replace it with the gym's number in `.env.local` and in Vercel → Settings → Environment Variables, **then redeploy**. The number is built into the pages, so it only changes after a new deploy.
-- [ ] **Photos:** replace the images in `public/images/` with the gym's own ([sizes below](#photos-the-gym-must-supply)), and update `CREDITS.md` if any sample photos remain.
+- [ ] **Photos:** the site currently runs without photos (`showPhotos: false` in `src/config/site.ts`). That is a finished, type-only design: a drawn barbell plate in the hero, text layouts for About, Programs and "Why choose us", and no gallery. When the gym sends its photos, save them over the files in `public/images/` ([sizes below](#photos-the-gym-must-supply)), update the `alt` texts, set `showPhotos: true` and redeploy. That brings back the photo layouts and the gallery.
 - [ ] **Owner questions:** go through `OWNER-QUESTIONS.md` with the owner and update the copy to match the answers.
 - [ ] **Prices, trainers, testimonials, email:** fill them in once the gym confirms them ([Setup checklist](#setup-checklist)).
 - [ ] **Enquiries:** set up the Google Sheet and `ENQUIRY_WEBHOOK_URL` ([guide](#enquiries-to-a-google-sheet)), then redeploy.
@@ -140,6 +140,8 @@ That example displays as "Monday to Saturday: 5:30 AM – 11:00 AM, 4:00 PM – 
 ---
 
 ## Photos the gym must supply
+
+> While `showPhotos` is `false`, no image from this folder appears anywhere on the site. Set it to `true` only once the real photos are in place.
 
 Every image is a local file in `public/images/`. Each file shipped with the site is a labelled placeholder showing its own file name and size. To replace one, **save the gym's photo under the same file name**, overwriting the placeholder. No code change is needed. Then update the matching `alt` text in `src/config/site.ts` (or `src/config/content.ts` for programs) to describe what the new photo shows.
 
