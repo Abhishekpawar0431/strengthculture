@@ -51,7 +51,7 @@ export function MobileCtaBar() {
     <div
       aria-hidden={!visible}
       className={cn(
-        "fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-ink/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-sm transition-transform duration-300 md:hidden",
+        "fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-ink/95 pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-3 backdrop-blur-sm transition-transform duration-300 md:hidden",
         visible ? "translate-y-0" : "pointer-events-none translate-y-full",
       )}
     >
@@ -76,7 +76,7 @@ export function MobileCtaBar() {
             rel="noopener noreferrer"
             tabIndex={visible ? 0 : -1}
             aria-label="Message us on WhatsApp"
-            className="btn btn-outline w-14 shrink-0 px-0"
+            className="btn btn-outline w-12 shrink-0 px-0"
           >
             <WhatsAppIcon className="h-5 w-5" />
           </a>

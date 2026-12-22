@@ -32,7 +32,15 @@
 }
 
 @layer components {
-  .shell { @apply mx-auto w-full max-w-site px-5 sm:px-8 lg:px-12; }
+  /* Side padding never smaller than the safe area (notch in landscape); unchanged where there is none. */
+  .shell {
+    @apply mx-auto w-full max-w-site;
+    --shell-pad: 1.25rem;
+    padding-left: max(var(--shell-pad), env(safe-area-inset-left));
+    padding-right: max(var(--shell-pad), env(safe-area-inset-right));
+  }
+  @media (min-width: 640px) { .shell { --shell-pad: 2rem; } }
+  @media (min-width: 1024px) { .shell { --shell-pad: 3rem; } }
 
   /* Small uppercase identifier used for nav and section labels */
   .label { @apply font-sans text-label font-semibold uppercase text-mute; }

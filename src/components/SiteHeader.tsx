@@ -87,7 +87,7 @@ export function SiteHeader() {
             transition={{ duration: 0.2 }}
             className="fixed inset-x-0 bottom-0 top-[var(--header-h)] z-40 overflow-y-auto bg-ink lg:hidden"
           >
-            <nav aria-label="Mobile" className="shell flex min-h-full flex-col justify-between pb-10 pt-6">
+            <nav aria-label="Mobile" className="shell flex min-h-full flex-col justify-between pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-6">
               <ul>
                 {nav.map((item, i) => (
                   <motion.li

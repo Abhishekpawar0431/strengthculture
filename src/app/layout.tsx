@@ -64,6 +64,8 @@ export const viewport: Viewport = {
   themeColor: "#080808",
   width: "device-width",
   initialScale: 1,
+  // Lets iPhones report safe-area insets (home indicator, notch). Zoom stays enabled.
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
