@@ -20,7 +20,7 @@ The site is currently a **concept demo** (`demoMode: true`). Before handing it o
 
 - [ ] **WhatsApp number:** `NEXT_PUBLIC_WHATSAPP_NUMBER` is set to a demo number (`.env.local`). Replace it with the gym's number in `.env.local` and in Vercel → Settings → Environment Variables, **then redeploy**. The number is built into the pages, so it only changes after a new deploy.
 - [ ] **Photos:** the site currently runs without photos (`showPhotos: false` in `src/config/site.ts`). That is a finished, type-only design: a drawn barbell plate in the hero, text layouts for About, Programs and "Why choose us", and no gallery. When the gym sends its photos, save them over the files in `public/images/` ([sizes below](#photos-the-gym-must-supply)), update the `alt` texts, set `showPhotos: true` and redeploy. That brings back the photo layouts and the gallery.
-- [ ] **Logo:** Get the original logo file and the owner's written permission. The site currently uses a symbol cut from a small 150 × 150 px copy (`public/brand/logo-source.jpg` → `public/brand/logo-symbol.png`, shown in the header and the footer). With the original file, re-cut the symbol at a higher resolution and keep the same file name. Set `showLogo: false` in `src/config/site.ts` to go back to the text-only logo. The favicon stays the original one (`src/app/icon.svg`), because the symbol is unclear at 16 px. The logo is not used in the hero or the share image (`public/og-image.jpg`) until there is a high-quality file.
+- [ ] **Logo:** Get the original logo file and the owner's written permission. The site currently uses a symbol cut from a small 150 × 150 px copy (`public/brand/logo-source.jpg` → `public/brand/logo-symbol.png`, shown in the header and the footer, and on black as the favicon (16, 32, 48 px), Apple touch icon (180 px) and manifest icons (192, 512 px) in `public/icons/`). The large icons show the symbol at its real size, which is small; with the original file, re-cut the symbol at a higher resolution, regenerate the icons under a new version in the file names (e.g. `.v3.png`) and update the links in `src/app/layout.tsx` and `src/app/manifest.ts`. Set `showLogo: false` in `src/config/site.ts` to go back to the text-only logo and the original favicon (`public/icon-text.svg`). The logo is not used in the hero or the share image (`public/og-image.jpg`) until there is a high-quality file.
 - [ ] **Owner questions:** go through `OWNER-QUESTIONS.md` with the owner and update the copy to match the answers.
 - [ ] **Prices, trainers, testimonials, email:** fill them in once the gym confirms them ([Setup checklist](#setup-checklist)).
 - [ ] **Enquiries:** set up the Google Sheet and `ENQUIRY_WEBHOOK_URL` ([guide](#enquiries-to-a-google-sheet)), then redeploy.
@@ -104,7 +104,7 @@ That example displays as "Monday to Saturday: 5:30 AM – 11:00 AM, 4:00 PM – 
 
 ### Membership prices — `plans`
 
-- [ ] For each plan, set `price` to a number in rupees (e.g. `2499`) and `placeholder: false`. While `price` is `null`, the card shows only the plan length (`duration`, e.g. "3 months") and an **"Ask for price"** button that opens WhatsApp with the plan filled in (or the enquiry form if no WhatsApp number is set). Setting a price brings back the price, the `term` and the "Get membership" button.
+- [ ] For each plan, set `price` to a number in rupees (e.g. `2499`) and `placeholder: false`. While `price` is `null`, the card shows only the plan length (`duration`, e.g. "3 months") and an **"Ask for price"** button that opens WhatsApp with the plan filled in (or the enquiry form if no WhatsApp number is set). Setting a price brings back the price, the `term` and the "Get membership" button. On phones (below 768 px) each plan is one card that opens WhatsApp: "Ask for price" without a price, "Join" with the price shown once it is set (the Razorpay page instead, if `paymentUrl` is active). The card's short line is `shortLine`.
 - [ ] Replace "Inclusions to be confirmed" in `includes` with what the plan really includes, and check `note` and `term`.
 - [ ] Optional: add a Razorpay link to `paymentUrl` ([see below](#online-payments-with-razorpay-optional)).
 
@@ -389,7 +389,7 @@ public/
   images/         gym photos (labelled placeholders until replaced)
   og-image.jpg    social share preview
 src/
-  app/            layout (metadata), page, 404, robots, sitemap, icon, /api/enquiry
+  app/            layout (metadata, icons), page, 404, robots, sitemap, manifest, /api/enquiry
   components/     one file per section, plus ui/ helpers
   config/         site.ts (business facts), content.ts (brand copy)
   lib/            business.ts (address, hours, SEO data from the config),

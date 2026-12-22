@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { Check } from "lucide-react";
-import { plans, site } from "@/config/site";
+import { ArrowRight, Check } from "lucide-react";
+import { plans, site, type Plan } from "@/config/site";
 import { selectInterest } from "@/lib/interest";
 import { whatsappLink } from "@/lib/whatsapp";
 import { activePaymentUrl } from "@/lib/business";
@@ -10,6 +10,68 @@ import { cn } from "@/lib/cn";
 import { SectionLabel } from "./ui/SectionLabel";
 
 const fmt = new Intl.NumberFormat("en-IN");
+
+/** "3 months" → ["3", "months"]; anything else is shown whole. */
+function splitDuration(duration: string): [string, string] {
+  const m = duration.trim().match(/^(\d+)\s+(.+)$/);
+  return m ? [m[1], m[2]] : [duration, ""];
+}
+
+/**
+ * Phone card (below 768px): the whole card is one link. Without a price it asks for the price on
+ * WhatsApp with the plan filled in; with a price it shows it and says "Join" (payment page if set).
+ */
+function PlanCard({ plan }: { plan: Plan }) {
+  const priced = plan.price !== null;
+  const payUrl = activePaymentUrl(plan);
+  const [count, unit] = splitDuration(plan.duration);
+  const wa = whatsappLink(
+    priced
+      ? `Hi, I'd like to join the ${plan.name} membership (${plan.duration}) at ${site.name}.`
+      : `Hi, what is the current price of the ${plan.name} membership (${plan.duration}) at ${site.name}?`,
+  );
+  const external = (priced && payUrl) || wa;
+  const action = priced ? "Join" : "Ask for price";
+  const rec = Boolean(plan.recommended);
+  const className = cn(
+    "flex items-center gap-5 border px-5 transition-transform duration-150 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100",
+    rec ? "border-white bg-white py-7 text-ink" : "border-white/25 bg-ink py-5 text-white",
+  );
+  const body = (
+    <>
+      <span className="flex w-[4.75rem] shrink-0 flex-col">
+        <span className="font-display text-[4.5rem] font-extrabold leading-[0.8]">{count}</span>
+        {unit && <span className={cn("label mt-2", rec ? "text-ink/70" : "text-white/70")}>{unit}</span>}
+      </span>
+      <span className="flex min-w-0 flex-1 flex-col">
+        {rec && <span className="label mb-1.5 text-ink">Recommended</span>}
+        <span className="font-display text-[1.65rem] font-extrabold uppercase leading-none">{plan.name}</span>
+        <span className={cn("mt-1.5 text-sm leading-snug", rec ? "text-ink/75" : "text-mute")}>{plan.shortLine}</span>
+        {priced && (
+          <span className="mt-2 font-display text-2xl font-extrabold leading-none">
+            {site.currencySymbol}
+            {fmt.format(plan.price as number)}
+          </span>
+        )}
+        <span className="label mt-3 flex items-center gap-2 text-current">
+          {action}
+          <ArrowRight aria-hidden className="h-4 w-4" strokeWidth={2.25} />
+        </span>
+      </span>
+    </>
+  );
+  // onTouchStart lets iOS Safari apply the :active press effect.
+  return external ? (
+    <a data-plan-card href={external} target="_blank" rel="noopener noreferrer" onTouchStart={() => {}} className={className}>
+      {body}
+      <span className="sr-only">{payUrl && priced ? " (opens secure payment page in a new tab)" : " (opens WhatsApp in a new tab)"}</span>
+    </a>
+  ) : (
+    <Link data-plan-card href="/#contact" onClick={() => selectInterest(`${plan.name} membership`)} onTouchStart={() => {}} className={className}>
+      {body}
+    </Link>
+  );
+}
 
 export function Membership() {
   return (
@@ -27,7 +89,21 @@ export function Membership() {
           </div>
         </div>
 
-        <ol className="grid border-t border-white/15 md:grid-cols-3 lg:col-span-8" aria-label="Membership plans">
+        {/* Phones: three cards, each one link */}
+        <div className="md:hidden">
+          <ol data-mobile className="flex flex-col gap-3" aria-label="Membership plans">
+            {plans.map((plan) => (
+              <li key={plan.id}>
+                <PlanCard plan={plan} />
+              </li>
+            ))}
+          </ol>
+          <p data-plan-note className="mt-5 text-sm text-mute">
+            Every plan includes full gym floor access.
+          </p>
+        </div>
+
+        <ol className="grid border-t border-white/15 max-md:hidden md:grid-cols-3 lg:col-span-8" aria-label="Membership plans">
           {plans.map((plan, i) => {
             const wa = whatsappLink(`Hi, I'm interested in the ${plan.name} membership at ${site.name}.`);
             const askPrice = whatsappLink(

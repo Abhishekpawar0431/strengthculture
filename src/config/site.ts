@@ -139,7 +139,8 @@ export const site: SiteConfig = {
   /**
    * Logo symbol (public/brand/logo-symbol.png, cut from public/brand/logo-source.jpg) beside the
    * text in the header and footer. Set to false to go back to the text-only logo.
-   * The favicon stays the original one (src/app/icon.svg): the symbol is unclear at 16px.
+   * Also switches the favicon, Apple touch icon and manifest icons (public/icons/*.v2.png) back to the
+   * original text-logo icon (public/icon-text.svg).
    */
   showLogo: true,
 
@@ -176,8 +177,10 @@ export type Plan = {
   name: string;
   /** Shown under the price, e.g. "per month". */
   term: string;
-  /** Shown instead while the price is not set, e.g. "1 month". */
+  /** Shown instead while the price is not set, e.g. "1 month". Phone cards show the number large. */
   duration: string;
+  /** One short line for the phone cards. */
+  shortLine: string;
   price: number | null;
   note: string;
   includes: string[];
@@ -193,6 +196,7 @@ export const plans: Plan[] = [
     name: "Monthly",
     term: "per month",
     duration: "1 month",
+    shortLine: "A simple way to start.",
     price: null,
     note: "For getting started, or training around a changing schedule.",
     includes: ["Full gym floor access"],
@@ -204,6 +208,7 @@ export const plans: Plan[] = [
     name: "Quarterly",
     term: "for 3 months",
     duration: "3 months",
+    shortLine: "Time for a full training block.",
     price: null,
     note: "Long enough to follow a full training block and see it through.",
     includes: ["Full gym floor access"],
@@ -216,6 +221,7 @@ export const plans: Plan[] = [
     name: "Annual",
     term: "for 12 months",
     duration: "12 months",
+    shortLine: "For members who train all year.",
     price: null,
     note: "For members who already know this is part of their week.",
     includes: ["Full gym floor access"],

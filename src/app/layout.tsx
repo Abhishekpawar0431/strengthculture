@@ -45,6 +45,17 @@ export const metadata: Metadata = {
     images: [ogImage],
   },
   twitter: { card: "summary_large_image", title, description, images: [ogImage.url] },
+  // showLogo: the logo symbol (versioned file names so browsers drop the old icon); otherwise the original text-logo icon.
+  icons: site.showLogo
+    ? {
+        icon: [
+          { url: "/icons/favicon-16.v2.png", sizes: "16x16", type: "image/png" },
+          { url: "/icons/favicon-32.v2.png", sizes: "32x32", type: "image/png" },
+          { url: "/icons/favicon-48.v2.png", sizes: "48x48", type: "image/png" },
+        ],
+        apple: [{ url: "/icons/apple-touch-icon.v2.png", sizes: "180x180", type: "image/png" }],
+      }
+    : { icon: [{ url: "/icon-text.svg", type: "image/svg+xml" }] },
   // demoMode: keep the concept site out of search results until the gym approves it.
   robots: site.demoMode ? { index: false, follow: false } : { index: true, follow: true },
 };
