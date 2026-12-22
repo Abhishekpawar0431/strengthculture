@@ -1,8 +1,7 @@
-import { testimonials } from "@/config/site";
-import { cn } from "@/lib/cn";
+import { publishedTestimonials as testimonials } from "@/lib/business";
 import { SectionLabel } from "./ui/SectionLabel";
-import { PlaceholderTag } from "./ui/Placeholder";
 
+/** Shows only real member quotes (placeholder: false); hidden entirely until there is one. */
 export function Testimonials() {
   if (testimonials.length === 0) return null;
   const [lead, ...rest] = testimonials;
@@ -19,18 +18,12 @@ export function Testimonials() {
 
         <div className="md:col-span-9">
           <figure>
-            <blockquote
-              className={cn(
-                "font-display text-[clamp(2rem,4.4vw,4rem)] font-bold uppercase leading-[0.98]",
-                lead.placeholder ? "text-white/30" : "text-white",
-              )}
-            >
+            <blockquote className="font-display text-[clamp(2rem,4.4vw,4rem)] font-bold uppercase leading-[0.98] text-white">
               <p>{lead.quote}</p>
             </blockquote>
             <figcaption className="mt-8 flex flex-wrap items-center gap-3">
               <span className="font-semibold">{lead.name}</span>
               <span className="text-mute">{lead.detail}</span>
-              {lead.placeholder && <PlaceholderTag />}
             </figcaption>
           </figure>
 
@@ -38,13 +31,12 @@ export function Testimonials() {
             <div className="mt-16 grid gap-10 border-t border-rule pt-10 md:grid-cols-2">
               {rest.map((t, i) => (
                 <figure key={i}>
-                  <blockquote className={cn("text-lg leading-relaxed", t.placeholder ? "text-white/35" : "text-white/85")}>
+                  <blockquote className="text-lg leading-relaxed text-white/85">
                     <p>{t.quote}</p>
                   </blockquote>
                   <figcaption className="mt-4 flex flex-wrap items-center gap-3 text-sm">
                     <span className="font-semibold">{t.name}</span>
                     <span className="text-mute">{t.detail}</span>
-                    {t.placeholder && <PlaceholderTag />}
                   </figcaption>
                 </figure>
               ))}

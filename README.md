@@ -56,13 +56,13 @@ The Placeholder tag on the address disappears once street, city, state and PIN c
 ### Location on the map — `contact.geo`, `contact.mapEmbedUrl`, `contact.directionsUrl`
 
 - [ ] **Coordinates.** In Google Maps, right-click the gym's pin. The first line of the menu is the coordinates; click it to copy them. Then fill in `geo: { latitude: 12.9716, longitude: 77.5946 }` with the gym's own values. Used only for search engines.
-- [ ] **Map embed.** In Google Maps, open the gym's listing, then **Share → Embed a map → Copy HTML**. Paste only the URL inside `src="…"` into `mapEmbedUrl`. It starts with `https://www.google.com/maps/embed?pb=`.
-- [ ] **Directions link.** **Share → Send a link → Copy link** into `directionsUrl`. This powers the "Get directions" link.
+- [ ] **Map embed.** Either use Google Maps → **Share → Embed a map → Copy HTML** and paste only the URL inside `src="…"` (it starts with `https://www.google.com/maps/embed?pb=`), or use a coordinates link such as `https://www.google.com/maps?q=LAT,LNG&z=16&output=embed`.
+- [ ] **Directions link** for the "Get directions" button: a Google Maps link, e.g. `https://www.google.com/maps/dir/?api=1&destination=LAT,LNG`.
 
 ### Phone and email — `contact.phone`, `contact.email`
 
 - [ ] `phone` exactly as it should be displayed, e.g. `"+91 98765 43210"`. The site builds the tap-to-call link from it.
-- [ ] `email` (optional). Leave it empty to show the Placeholder tag; if the gym has no email, remove the email block from `src/components/Contact.tsx`.
+- [ ] `email` (optional). While it's empty, email is hidden everywhere and the contact block is titled "Call".
 
 ### WhatsApp number — environment variable
 
@@ -83,30 +83,38 @@ hours: [
 ],
 ```
 
-That example displays as "Monday to Saturday: 5:30 am – 11 am, 4 pm – 10 pm" and "Sunday: Closed". The Placeholder tag goes once every slot has both times.
+That example displays as "Monday to Saturday: 5:30 AM – 11:00 AM, 4:00 PM – 10:00 PM" and "Sunday: Closed". The Placeholder tag goes once every slot has both times. Once all hours are filled in, the same hours also:
+
+- answer the FAQ "When is the gym open?" automatically, and
+- drive the "Open now / Closed now" line in the contact section. This is worked out in the visitor's browser using the gym's time zone (Asia/Kolkata), so it's right wherever the visitor is. It doesn't know about public holidays.
 
 ### Membership prices — `plans`
 
-- [ ] For each plan, set `price` to a number in rupees (e.g. `2499`) and `placeholder: false`.
+- [ ] For each plan, set `price` to a number in rupees (e.g. `2499`) and `placeholder: false`. While `price` is `null`, the card shows **"Ask for current price"** and its button goes to the enquiry form.
 - [ ] Replace "Inclusions to be confirmed" in `includes` with what the plan really includes, and check `note` and `term`.
 - [ ] Optional: add a Razorpay link to `paymentUrl` ([see below](#online-payments-with-razorpay-optional)).
 
-The "Placeholder pricing" note disappears when every plan has `placeholder: false`.
 
 ### Trainers — `trainers`
 
+- [ ] The **Trainers section and its menu link stay hidden** until at least one coach has `placeholder: false`. Only confirmed coaches are shown; the sample entries are templates.
 - [ ] For each coach: `name`, `role`, `focus` (2–3 short items), a two-line `bio` (certifications, years coaching, who they work best with), then `placeholder: false`.
 - [ ] Replace `public/images/trainer-1.jpg` (and so on) with the coach's photo, and update the `alt` text.
 - [ ] Add or remove entries to match the real team. The layout handles any number.
 
 ### Testimonials — `testimonials`
 
-- [ ] Only real words from real members, **with their written permission**. Fill in `quote`, `name` (first name and initial is fine) and `detail` (e.g. "Member since 2023"), then `placeholder: false`.
-- [ ] If there are none yet, set `testimonials: []` and the section is hidden.
+- [ ] The **Member stories section stays hidden** until at least one entry has `placeholder: false`.
+- [ ] Only real words from real members, **with their written permission**. Don't copy Google reviews onto the site. Fill in `quote`, `name` (first name and initial is fine) and `detail` (e.g. "Member since 2023"), then `placeholder: false`.
 
 ### Social links — `social`
 
 - [ ] Paste each full profile URL into `href`, e.g. `https://www.instagram.com/yourgym/`. Empty links are hidden. Add or remove networks freely.
+
+### Concept mode — `demoMode`
+
+- [ ] While `demoMode: true`, the footer reads "Concept website, not the official site.", every page carries a `noindex` tag so search engines leave it out, and the sitemap isn't advertised in `robots.txt`.
+- [ ] Set `demoMode: false` **only after the gym approves the site** as its official one. That removes the footer line and lets search engines index it.
 
 ### Also check
 
@@ -144,7 +152,7 @@ Photos are served as they are (there is no resizing service), so **export at the
 | `trainer-1.jpg` … `trainer-3.jpg` | Trainer cards | 1200 × 1500, portrait 4:5 | Shown in black and white until hovered. Shoot all coaches in the same spot and light, waist up. |
 | `public/og-image.jpg` | Preview image when the site is shared on WhatsApp, Instagram, Facebook, etc. | 1200 × 630 | Already branded; replacing it is optional. |
 
-Every person in a photo must have agreed to appear on the website.
+Every person in a photo must have agreed to appear on the website. Use photos the gym supplies and has the rights to; don't copy them from Instagram or Google.
 
 When the gallery photos are real, set `placeholder: false` on each item in `images.gallery`; the "Placeholder photos" tag above the gallery disappears once all five are done.
 

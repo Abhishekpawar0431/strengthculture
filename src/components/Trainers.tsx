@@ -1,12 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { trainers } from "@/config/site";
+import { publishedTrainers as trainers } from "@/lib/business";
 import { cn } from "@/lib/cn";
 import { SectionLabel } from "./ui/SectionLabel";
-import { PlaceholderTag } from "./ui/Placeholder";
 
+/** Shows only confirmed coaches (placeholder: false); hidden entirely until there is one. */
 export function Trainers() {
-  const anyPlaceholder = trainers.some((t) => t.placeholder);
+  if (trainers.length === 0) return null;
 
   return (
     <section id="trainers" aria-labelledby="trainers-title" className="bg-ink py-24 md:py-36">
@@ -23,12 +23,6 @@ export function Trainers() {
               Our coaches write the programs and run the floor. Ask any of them for a form check — that&apos;s what
               they&apos;re here for.
             </p>
-            {anyPlaceholder && (
-              <p className="mt-4 text-sm text-dim">
-                <PlaceholderTag className="mr-2" />
-                Coach names, photos and bios are added in the site config.
-              </p>
-            )}
           </div>
         </div>
 
@@ -50,7 +44,6 @@ export function Trainers() {
                     <p className="label text-white/70">{t.role}</p>
                     <h3 className="mt-2 font-display text-[2rem] font-extrabold uppercase leading-none">{t.name}</h3>
                   </div>
-                  {t.placeholder && <PlaceholderTag className="mt-1 shrink-0" />}
                 </div>
                 <p className="mt-3 text-sm text-white/70">{t.focus.join(", ")}</p>
                 <p className="mt-3 max-w-[40ch] text-[0.95rem] leading-relaxed text-mute">{t.bio}</p>

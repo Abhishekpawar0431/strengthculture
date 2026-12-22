@@ -5,6 +5,7 @@ import { addressIsComplete, addressLines, hoursAreComplete, hoursRows } from "@/
 import { SectionLabel } from "./ui/SectionLabel";
 import { PlaceholderTag } from "./ui/Placeholder";
 import { WhatsAppIcon } from "./ui/WhatsAppIcon";
+import { OpenStatus } from "./ui/OpenStatus";
 import { EnquiryForm } from "./EnquiryForm";
 
 function InfoBlock({ title, children }: { title: string; children: React.ReactNode }) {
@@ -73,14 +74,15 @@ export function Contact() {
                     href={c.directionsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-3 inline-block text-sm text-white underline decoration-white underline-offset-4"
+                    className="btn btn-outline mt-4 min-h-[2.75rem] px-5"
                   >
+                    <MapPin aria-hidden className="h-4 w-4" strokeWidth={1.75} />
                     Get directions
                   </a>
                 )}
               </InfoBlock>
 
-              <InfoBlock title="Call or email">
+              <InfoBlock title={c.email ? "Call or email" : "Call"}>
                 {c.phone ? (
                   <a href={`tel:${tel}`} className="block hover:text-white/70">
                     {c.phone}
@@ -88,18 +90,15 @@ export function Contact() {
                 ) : (
                   <Missing>Phone number</Missing>
                 )}
-                {c.email ? (
+                {c.email && (
                   <a href={`mailto:${c.email}`} className="mt-1 block break-all text-mute hover:text-white">
                     {c.email}
                   </a>
-                ) : (
-                  <span className="mt-2 block">
-                    <Missing>Email address</Missing>
-                  </span>
                 )}
               </InfoBlock>
 
               <InfoBlock title="Opening hours">
+                <OpenStatus className="mb-3" />
                 <dl className="space-y-3">
                   {hoursRows.map((h) => (
                     <div key={h.days}>

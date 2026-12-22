@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { hero } from "@/config/content";
 import { images } from "@/config/site";
+import { localityLabel } from "@/lib/business";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -52,7 +53,7 @@ export function Hero() {
 
       <div className="shell pb-8 pt-36 md:pb-12">
         <motion.p {...fade(0.1)} className="label mb-6 text-white/70 md:mb-8">
-          Strength training gym
+          Strength training gym{localityLabel && ` · ${localityLabel}`}
         </motion.p>
 
         <h1 id="hero-title" className="display text-[clamp(3.4rem,10.4vw,11.5rem)] text-white">

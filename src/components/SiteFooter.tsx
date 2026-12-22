@@ -95,10 +95,13 @@ export function SiteFooter() {
         </p>
 
         <div className="mt-8 flex flex-col gap-3 border-t border-rule pt-6 text-sm text-dim sm:flex-row sm:justify-between">
-          <p>
-            © {year} {site.name}. All rights reserved.
-            {site.established && ` Est. ${site.established}.`}
-          </p>
+          <div className="space-y-1">
+            <p>
+              © {year} {site.name}. All rights reserved.
+              {site.established && ` Est. ${site.established}.`}
+            </p>
+            {site.demoMode && <p>Concept website, not the official site.</p>}
+          </div>
           <a href="#main" className="hover:text-white">
             Back to top
           </a>

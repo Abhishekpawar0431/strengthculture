@@ -5,14 +5,22 @@
  * against your own policies before launch.
  */
 
+import { hoursAreComplete, hoursRows, publishedTrainers } from "@/lib/business";
+
+/** The Trainers link only appears once at least one real coach is published. */
 export const nav = [
   { label: "Home", href: "/#top" },
   { label: "About", href: "/#about" },
   { label: "Programs", href: "/#programs" },
-  { label: "Trainers", href: "/#trainers" },
+  ...(publishedTrainers.length ? [{ label: "Trainers", href: "/#trainers" }] : []),
   { label: "Membership", href: "/#membership" },
   { label: "Contact", href: "/#contact" },
-] as const;
+];
+
+/** "When is the gym open?" is answered from the opening hours in site.ts. */
+const hoursAnswer = hoursAreComplete
+  ? `${hoursRows.map((r) => `${r.days}: ${r.time}`).join(". ")}. Hours on public holidays may differ — check with us before you come in.`
+  : "Opening hours are listed in the contact section below. Hours on public holidays may differ — check with us before you come in.";
 
 export const hero = {
   lines: ["Built by strength.", "Defined by discipline."],
@@ -186,7 +194,7 @@ export const faq: { group: string; items: { q: string; a: string }[] }[] = [
     items: [
       {
         q: "When is the gym open?",
-        a: "Opening hours are listed in the contact section below. Hours on public holidays may differ — check with us before you come in.",
+        a: hoursAnswer,
       },
     ],
   },

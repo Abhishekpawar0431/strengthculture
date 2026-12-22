@@ -45,7 +45,8 @@ export const metadata: Metadata = {
     images: [ogImage],
   },
   twitter: { card: "summary_large_image", title, description, images: [ogImage.url] },
-  robots: { index: true, follow: true },
+  // demoMode: keep the concept site out of search results until the gym approves it.
+  robots: site.demoMode ? { index: false, follow: false } : { index: true, follow: true },
 };
 
 export const viewport: Viewport = {

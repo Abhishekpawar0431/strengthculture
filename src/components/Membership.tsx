@@ -8,13 +8,10 @@ import { whatsappLink } from "@/lib/whatsapp";
 import { activePaymentUrl } from "@/lib/business";
 import { cn } from "@/lib/cn";
 import { SectionLabel } from "./ui/SectionLabel";
-import { PlaceholderTag } from "./ui/Placeholder";
 
 const fmt = new Intl.NumberFormat("en-IN");
 
 export function Membership() {
-  const anyPlaceholder = plans.some((p) => p.placeholder);
-
   return (
     <section id="membership" aria-labelledby="membership-title" className="bg-coal py-24 md:py-36">
       <div className="shell grid gap-14 lg:grid-cols-12 lg:gap-8">
@@ -28,13 +25,6 @@ export function Membership() {
               Every plan gets you the same floor, the same equipment and the same coaches. Longer plans simply cost less
               per month.
             </p>
-            {anyPlaceholder && (
-              <p className="mt-6 max-w-[38ch] text-sm leading-relaxed text-dim">
-                <PlaceholderTag className="mb-2 mr-2">Placeholder pricing</PlaceholderTag>
-                <br />
-                Prices and inclusions shown here are not final. Confirm them in the site config before launch.
-              </p>
-            )}
           </div>
         </div>
 
@@ -59,20 +49,18 @@ export function Membership() {
                 </p>
                 <h3 className="mt-3 font-display text-[1.9rem] font-extrabold uppercase leading-none">{plan.name}</h3>
 
-                <p className="mt-8 flex items-baseline gap-1 font-display font-extrabold leading-none">
-                  <span className="font-sans text-[1.6rem] font-medium text-white/70">{site.currencySymbol}</span>
-                  {plan.price === null ? (
-                    <span className="text-[clamp(3.5rem,6vw,4.75rem)] text-white/35" aria-label="Price to be confirmed">
-                      X,XXX
-                    </span>
-                  ) : (
+                {plan.price === null ? (
+                  // No confirmed price yet: ask instead of showing a made-up number.
+                  <p className="mt-8 font-display text-[clamp(2rem,2.8vw,2.5rem)] font-extrabold uppercase leading-[0.95] text-white/80">
+                    Ask for current price
+                  </p>
+                ) : (
+                  <p className="mt-8 flex items-baseline gap-1 font-display font-extrabold leading-none">
+                    <span className="font-sans text-[1.6rem] font-medium text-white/70">{site.currencySymbol}</span>
                     <span className="text-[clamp(3.5rem,6vw,4.75rem)]">{fmt.format(plan.price)}</span>
-                  )}
-                </p>
-                <p className="mt-2 text-sm text-mute">
-                  {plan.term}
-                  {plan.placeholder && <PlaceholderTag className="ml-2" />}
-                </p>
+                  </p>
+                )}
+                <p className="mt-2 text-sm text-mute">{plan.term}</p>
 
                 <p className="mt-6 text-[0.95rem] leading-relaxed text-white/80">{plan.note}</p>
 

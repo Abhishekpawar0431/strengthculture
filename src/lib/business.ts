@@ -1,4 +1,4 @@
-import { plans, site, type OpeningHours, type Plan, type Weekday } from "@/config/site";
+import { plans, site, testimonials, trainers, type OpeningHours, type Plan, type Weekday } from "@/config/site";
 
 /**
  * Values derived from src/config/site.ts: display text, completeness checks
@@ -56,12 +56,12 @@ function parseTime(value: string): string | null {
   return `${m[1].padStart(2, "0")}:${m[2]}`;
 }
 
-/** "06:00" → "6 am", "21:30" → "9:30 pm". */
-function formatTime(hhmm: string) {
+/** "05:30" → "5:30 AM", "23:00" → "11:00 PM". */
+export function formatTime(hhmm: string) {
   const [h, m] = hhmm.split(":").map(Number);
-  const suffix = h >= 12 && h < 24 ? "pm" : "am";
+  const suffix = h >= 12 && h < 24 ? "PM" : "AM";
   const h12 = h % 12 === 0 ? 12 : h % 12;
-  return `${h12}${m ? `:${String(m).padStart(2, "0")}` : ""} ${suffix}`;
+  return `${h12}:${String(m).padStart(2, "0")} ${suffix}`;
 }
 
 /** ["Monday" … "Saturday"] → "Monday to Saturday"; ["Saturday", "Sunday"] → "Saturday and Sunday". */
@@ -92,6 +92,11 @@ export const hoursRows = parsedHours.map((row) => ({
         ? row.slots.map((s) => `${formatTime(s.opens!)} – ${formatTime(s.closes!)}`).join(", ")
         : "Opening – closing time",
 }));
+
+/** One entry per day and time slot, for the "Open now" status. Null until every time is filled in. */
+export const weeklySchedule: { day: Weekday; opens: string; closes: string }[] | null = hoursAreComplete
+  ? parsedHours.flatMap((row) => row.days.flatMap((day) => row.slots.map((s) => ({ day, opens: s.opens!, closes: s.closes! }))))
+  : null;
 
 /** schema.org OpeningHoursSpecification entries, or null until every time is filled in. */
 export const openingHoursSpecification = hoursAreComplete
@@ -130,3 +135,9 @@ export const priceRange = confirmedPrices.length
 export function activePaymentUrl(plan: Plan): string | null {
   return plan.paymentUrl && !plan.placeholder && plan.price !== null ? plan.paymentUrl : null;
 }
+
+/* ── People ──────────────────────────────────────────────────────────────── */
+
+/** Only confirmed coaches and member quotes are published; sections with none are hidden. */
+export const publishedTrainers = trainers.filter((t) => !t.placeholder);
+export const publishedTestimonials = testimonials.filter((t) => !t.placeholder);

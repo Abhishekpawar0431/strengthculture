@@ -51,6 +51,7 @@ type SiteConfig = {
   whatsapp: { number: string; greeting: string };
   social: { label: string; href: string }[];
   established: string;
+  demoMode: boolean;
 };
 
 /** Live site URL: NEXT_PUBLIC_SITE_URL, else the Vercel production domain, else localhost. */
@@ -86,33 +87,35 @@ export const site: SiteConfig = {
      * title and description for local search.
      */
     address: {
-      street: "", // Building / shop number and street, e.g. "2nd Floor, 14 Example Road"
-      area: "", // Locality or neighbourhood
-      city: "",
-      state: "",
-      pinCode: "", // 6 digits
+      street: "Plot No. 5, Opposite Kamla Palace, Link Road",
+      area: "Talab Tillo",
+      city: "Jammu",
+      state: "Jammu and Kashmir",
+      pinCode: "180002",
       country: "IN",
     },
     /** Google Maps → right-click the gym's pin → click the coordinates to copy them. */
-    geo: { latitude: null, longitude: null },
-    /** Phone as it should be displayed, e.g. "+91 98765 43210". Empty = "to be added". */
-    phone: "",
+    geo: { latitude: 32.7397934, longitude: 74.8324131 },
+    /** Phone as it should be displayed. The tap-to-call link (tel:+919596887888) is built from it. */
+    phone: "+91 95968 87888",
+    /** Empty hides email everywhere on the site. */
     email: "",
     /** Use 24-hour times. Leave opens/closes empty until the gym confirms them. */
     hours: [
       {
         days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-        slots: [{ opens: "", closes: "" }],
+        slots: [{ opens: "05:30", closes: "23:00" }],
       },
-      { days: ["Sunday"], slots: [{ opens: "", closes: "" }] },
+      { days: ["Sunday"], slots: [{ opens: "06:30", closes: "16:00" }] },
     ],
     /**
-     * Google Maps → Share → Embed a map → copy only the src="…" URL.
-     * Starts with https://www.google.com/maps/embed?pb=
+     * URL shown in the map iframe: either Google Maps → Share → Embed a map →
+     * the src="…" URL (https://www.google.com/maps/embed?pb=…), or a
+     * https://www.google.com/maps?q=LAT,LNG&z=16&output=embed link.
      */
-    mapEmbedUrl: "",
-    /** Google Maps → Share → Copy link. Used for the "Get directions" link. */
-    directionsUrl: "",
+    mapEmbedUrl: "https://www.google.com/maps?q=32.7397934,74.8324131&z=16&output=embed",
+    /** Opens Google Maps directions to the gym. Used for the "Get directions" button. */
+    directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=32.7397934,74.8324131",
   },
 
   whatsapp: {
@@ -123,18 +126,26 @@ export const site: SiteConfig = {
 
   /** Leave href empty to hide a network. */
   social: [
-    { label: "Instagram", href: "" },
+    { label: "Instagram", href: "https://www.instagram.com/thestrengthculture_/" },
     { label: "Facebook", href: "" },
     { label: "YouTube", href: "" },
   ],
 
   /** Founding year shown in the footer. Empty hides it. */
   established: "",
+
+  /**
+   * Concept / pitch mode. While true, the footer says "Concept website, not the
+   * official site." and search engines are told not to index the site.
+   * Set to false only once the gym has approved the site as its official one.
+   */
+  demoMode: true,
 };
 
 /* ── Membership ─────────────────────────────────────────────────────────────
- * Prices are placeholders. Replace `price` with a number (e.g. 2499) and set
- * `placeholder: false` once the gym confirms pricing.
+ * Prices are not confirmed yet: while `price` is null the card shows "Ask for
+ * current price". Set `price` to a number (e.g. 2499) and `placeholder: false`
+ * once the gym confirms pricing.
  *
  * Online payments (optional, off by default): paste a Razorpay link into
  * `paymentUrl` and "Get membership" opens it in a new tab. It only switches on
@@ -190,8 +201,10 @@ export const plans: Plan[] = [
 ];
 
 /* ── Trainers ───────────────────────────────────────────────────────────────
- * Replace each entry with a real coach. Use photos of the coach, at the gym:
- * replace /public/images/trainer-1.jpg (and so on) with the real photo.
+ * Only entries with `placeholder: false` are shown. While none are, the whole
+ * Trainers section and its menu link are hidden. The entries below are
+ * templates: fill one in with a real coach, replace its photo
+ * (/public/images/trainer-1.jpg and so on) and set `placeholder: false`.
  */
 export type Trainer = {
   name: string;
@@ -230,8 +243,9 @@ export const trainers: Trainer[] = [
 ];
 
 /* ── Testimonials ───────────────────────────────────────────────────────────
- * Only publish real words from real members, with their permission.
- * While `placeholder` is true the site shows an empty, clearly-labelled slot.
+ * Only publish real words from real members, with their permission. Do not
+ * copy Google reviews. Only entries with `placeholder: false` are shown; while
+ * none are, the Member stories section is hidden.
  */
 export type Testimonial = { quote: string; name: string; detail: string; placeholder: boolean };
 
@@ -256,7 +270,8 @@ export const testimonials: Testimonial[] = [
  * keeping the same file name, and update its `alt` to describe the new photo.
  * Set a gallery item's `placeholder` to false once its photo is real; the
  * "Placeholder photos" tag above the gallery disappears when all are.
- * Sizes for each file are listed in the README.
+ * Sizes for each file are listed in the README. Use photos the gym supplies
+ * and has the rights to; do not copy photos from Instagram or Google.
  */
 export const images = {
   hero: {
