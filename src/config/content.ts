@@ -167,7 +167,7 @@ export const faq: { group: string; items: FaqItem[] }[] = [
     items: [
       {
         q: "Which membership should I choose?",
-        a: "If you're new or your schedule changes often, start monthly. If you already know you'll train regularly, quarterly and annual plans cost less per month and give you time to finish a full training block.",
+        a: "Monthly is a simple way to start. Quarterly gives you time to follow a full training block. Annual suits members who already train regularly. Message us for current prices.",
       },
       {
         q: "Can I visit before I join?",
