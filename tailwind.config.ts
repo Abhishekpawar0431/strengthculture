@@ -11,7 +11,7 @@ const config: Config = {
         iron: "#1E1E1E",
         rule: "#2A2A2A",
         mute: "#A1A1AA",
-        dim: "#5C5C63",
+        dim: "#85858C",
       },
       fontFamily: {
         display: ["var(--font-display)", "Impact", "Arial Narrow", "sans-serif"],

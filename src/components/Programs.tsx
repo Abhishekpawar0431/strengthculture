@@ -65,7 +65,7 @@ export function Programs() {
                     <span
                       className={cn(
                         "display text-[clamp(2.4rem,4.6vw,4.6rem)] transition-colors duration-300",
-                        isActive ? "text-white" : "text-white/20 group-hover:text-white/50",
+                        isActive ? "text-white" : "text-white/50 group-hover:text-white/75",
                       )}
                     >
                       {p.name}

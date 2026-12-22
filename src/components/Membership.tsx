@@ -22,8 +22,7 @@ export function Membership() {
               Pick your commitment.
             </h2>
             <p className="mt-6 max-w-[38ch] text-mute">
-              Every plan gets you the same floor, the same equipment and the same coaches. Longer plans simply cost less
-              per month.
+              Every plan gets you the same floor, the same equipment and the same coaches.
             </p>
           </div>
         </div>
@@ -31,6 +30,9 @@ export function Membership() {
         <ol className="grid border-t border-white/15 md:grid-cols-3 lg:col-span-8" aria-label="Membership plans">
           {plans.map((plan, i) => {
             const wa = whatsappLink(`Hi, I'm interested in the ${plan.name} membership at ${site.name}.`);
+            const askPrice = whatsappLink(
+              `Hi, what is the current price of the ${plan.name} membership (${plan.duration}) at ${site.name}?`,
+            );
             const payUrl = activePaymentUrl(plan);
             const ctaClass = cn("btn w-full", plan.recommended ? "btn-primary" : "btn-outline");
             return (
@@ -50,17 +52,17 @@ export function Membership() {
                 <h3 className="mt-3 font-display text-[1.9rem] font-extrabold uppercase leading-none">{plan.name}</h3>
 
                 {plan.price === null ? (
-                  // No confirmed price yet: ask instead of showing a made-up number.
-                  <p className="mt-8 font-display text-[clamp(2rem,2.8vw,2.5rem)] font-extrabold uppercase leading-[0.95] text-white/80">
-                    Ask for current price
-                  </p>
+                  // No price set yet: show the length only, never a made-up number.
+                  <p className="mt-3 text-sm text-mute">{plan.duration}</p>
                 ) : (
-                  <p className="mt-8 flex items-baseline gap-1 font-display font-extrabold leading-none">
-                    <span className="font-sans text-[1.6rem] font-medium text-white/70">{site.currencySymbol}</span>
-                    <span className="text-[clamp(3.5rem,6vw,4.75rem)]">{fmt.format(plan.price)}</span>
-                  </p>
+                  <>
+                    <p className="mt-8 flex items-baseline gap-1 font-display font-extrabold leading-none">
+                      <span className="font-sans text-[1.6rem] font-medium text-white/70">{site.currencySymbol}</span>
+                      <span className="text-[clamp(3.5rem,6vw,4.75rem)]">{fmt.format(plan.price)}</span>
+                    </p>
+                    <p className="mt-2 text-sm text-mute">{plan.term}</p>
+                  </>
                 )}
-                <p className="mt-2 text-sm text-mute">{plan.term}</p>
 
                 <p className="mt-6 text-[0.95rem] leading-relaxed text-white/80">{plan.note}</p>
 
@@ -74,7 +76,23 @@ export function Membership() {
                 </ul>
 
                 <div className="mt-auto flex flex-col gap-3 pt-10">
-                  {payUrl ? (
+                  {plan.price === null ? (
+                    // No price set: ask for it on WhatsApp with this plan filled in (or via the form without a number).
+                    askPrice ? (
+                      <a href={askPrice} target="_blank" rel="noopener noreferrer" className={ctaClass}>
+                        Ask for price
+                        <span className="sr-only"> of the {plan.name} plan on WhatsApp (opens in a new tab)</span>
+                      </a>
+                    ) : (
+                      <Link
+                        href="/#contact"
+                        onClick={() => selectInterest(`${plan.name} membership`)}
+                        className={ctaClass}
+                      >
+                        Ask for price
+                      </Link>
+                    )
+                  ) : payUrl ? (
                     // Online payment is on for this plan: open its Razorpay page.
                     <a href={payUrl} target="_blank" rel="noopener noreferrer" className={ctaClass}>
                       Get membership
@@ -89,7 +107,7 @@ export function Membership() {
                       Get membership
                     </Link>
                   )}
-                  {wa && (
+                  {plan.price !== null && wa && (
                     <a
                       href={wa}
                       target="_blank"

@@ -104,7 +104,7 @@ That example displays as "Monday to Saturday: 5:30 AM – 11:00 AM, 4:00 PM – 
 
 ### Membership prices — `plans`
 
-- [ ] For each plan, set `price` to a number in rupees (e.g. `2499`) and `placeholder: false`. While `price` is `null`, the card shows **"Ask for current price"** and its button goes to the enquiry form.
+- [ ] For each plan, set `price` to a number in rupees (e.g. `2499`) and `placeholder: false`. While `price` is `null`, the card shows only the plan length (`duration`, e.g. "3 months") and an **"Ask for price"** button that opens WhatsApp with the plan filled in (or the enquiry form if no WhatsApp number is set). Setting a price brings back the price, the `term` and the "Get membership" button.
 - [ ] Replace "Inclusions to be confirmed" in `includes` with what the plan really includes, and check `note` and `term`.
 - [ ] Optional: add a Razorpay link to `paymentUrl` ([see below](#online-payments-with-razorpay-optional)).
 

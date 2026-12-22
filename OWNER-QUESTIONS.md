@@ -5,9 +5,9 @@ About 10 minutes. Each answer either confirms a line already on the site, or tel
 ## Memberships and prices (about 3 minutes)
 
 1. Which plans do you sell: monthly, 3 months, 12 months, or others? *(site.ts → `plans`)*
-2. What does each plan cost? Can we show prices on the website, or keep "Ask for current price"? *(site.ts → `price`)*
+2. What does each plan cost? Can we show prices on the website, or keep the "Ask for price" button? *(site.ts → `price`)*
 3. Does every plan include the whole gym floor? What else is included: lockers, showers, a diet plan, a trainer? *(site.ts → `includes`)*
-4. Is the price per month lower on longer plans? The site says "Longer plans simply cost less per month". *(Membership.tsx, and the FAQ "Which membership should I choose?")*
+4. Is the price per month lower on longer plans? The FAQ "Which membership should I choose?" says quarterly and annual plans cost less per month. *(content.ts → FAQ)*
 5. Do all members use the same floor and equipment, whatever their plan? *(Membership.tsx: "Every plan gets you the same floor, the same equipment and the same coaches.")*
 6. Can members pause a membership? If yes, how and for how long? *(content.ts → FAQ)*
 7. Can someone visit or try a session before joining? Is a trial free or paid? *(content.ts → FAQ)*

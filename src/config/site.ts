@@ -174,7 +174,10 @@ export const site: SiteConfig = {
 export type Plan = {
   id: "monthly" | "quarterly" | "annual";
   name: string;
+  /** Shown under the price, e.g. "per month". */
   term: string;
+  /** Shown instead while the price is not set, e.g. "1 month". */
+  duration: string;
   price: number | null;
   note: string;
   includes: string[];
@@ -189,6 +192,7 @@ export const plans: Plan[] = [
     id: "monthly",
     name: "Monthly",
     term: "per month",
+    duration: "1 month",
     price: null,
     note: "For getting started, or training around a changing schedule.",
     includes: ["Full gym floor access"],
@@ -199,6 +203,7 @@ export const plans: Plan[] = [
     id: "quarterly",
     name: "Quarterly",
     term: "for 3 months",
+    duration: "3 months",
     price: null,
     note: "Long enough to follow a full training block and see it through.",
     includes: ["Full gym floor access"],
@@ -210,6 +215,7 @@ export const plans: Plan[] = [
     id: "annual",
     name: "Annual",
     term: "for 12 months",
+    duration: "12 months",
     price: null,
     note: "For members who already know this is part of their week.",
     includes: ["Full gym floor access"],
