@@ -38,6 +38,10 @@
   .label { @apply font-sans text-label font-semibold uppercase text-mute; }
 
   .display { @apply font-display font-extrabold uppercase leading-[0.86] tracking-[-0.005em]; }
+  /* Phones: headings wrap onto 2-3 lines there, so give the lines a small clear gap. The hero h1 keeps 0.86. */
+  @media (max-width: 767.98px) {
+    h2.display, h3.display { line-height: 1.02; }
+  }
 
   /* Section heading scale — deliberately varies per section */
   .h-xl { font-size: clamp(3rem, 8.5vw, 8.75rem); }

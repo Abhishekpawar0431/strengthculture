@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { Phone } from "lucide-react";
+import { site } from "@/config/site";
 import { whatsappLink } from "@/lib/whatsapp";
 import { cn } from "@/lib/cn";
 import { WhatsAppIcon } from "./ui/WhatsAppIcon";
@@ -13,6 +15,7 @@ import { WhatsAppIcon } from "./ui/WhatsAppIcon";
 export function MobileCtaBar() {
   const [visible, setVisible] = useState(false);
   const wa = whatsappLink();
+  const tel = site.contact.phone.replace(/[^\d+]/g, "");
 
   useEffect(() => {
     const hero = document.getElementById("top");
@@ -56,6 +59,16 @@ export function MobileCtaBar() {
         <Link href="/#membership" tabIndex={visible ? 0 : -1} className="btn btn-primary flex-1">
           Join now
         </Link>
+        {tel && (
+          <a
+            href={`tel:${tel}`}
+            tabIndex={visible ? 0 : -1}
+            aria-label={`Call ${site.name}`}
+            className="btn btn-outline w-12 shrink-0 px-0"
+          >
+            <Phone aria-hidden className="h-5 w-5" strokeWidth={1.75} />
+          </a>
+        )}
         {wa && (
           <a
             href={wa}

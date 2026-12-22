@@ -1,4 +1,4 @@
-import { MapPin } from "lucide-react";
+import { MapPin, Phone } from "lucide-react";
 import { site } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { whatsappLink } from "@/lib/whatsapp";
@@ -89,9 +89,16 @@ export function Contact() {
 
               <InfoBlock title={c.email ? "Call or email" : "Call"}>
                 {c.phone ? (
-                  <a href={`tel:${tel}`} className="block hover:text-white/70">
-                    {c.phone}
-                  </a>
+                  <>
+                    {/* Phones: an outlined button like "Get directions". Larger screens: the plain link. */}
+                    <a href={`tel:${tel}`} className="btn btn-outline min-h-[2.75rem] px-5 md:hidden">
+                      <Phone aria-hidden className="h-4 w-4" strokeWidth={1.75} />
+                      {c.phone}
+                    </a>
+                    <a href={`tel:${tel}`} className="hidden hover:text-white/70 md:block">
+                      {c.phone}
+                    </a>
+                  </>
                 ) : (
                   <Missing>Phone number</Missing>
                 )}

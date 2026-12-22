@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { enquirySchema, enquiryToText, interestOptions, type Enquiry, type EnquiryField } from "@/lib/enquiry";
 import { INTEREST_EVENT } from "@/lib/interest";
 import { hasWhatsApp, whatsappLink } from "@/lib/whatsapp";
@@ -185,13 +186,21 @@ export function EnquiryForm({ hasWebhook }: { hasWebhook: boolean }) {
 
       <div>
         <Label field="interest">Interested in</Label>
-        <select {...fieldProps("interest")} className="field appearance-none bg-[length:12px] bg-[right_0.25rem_center] bg-no-repeat pr-8 [background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 8%22><path d=%22M1 1l5 5 5-5%22 fill=%22none%22 stroke=%22%23A1A1AA%22 stroke-width=%221.5%22/></svg>')]">
-          {interestOptions.map((o) => (
-            <option key={o} value={o} className="bg-coal">
-              {o}
-            </option>
-          ))}
-        </select>
+        {/* Native select (keeps the phone's own picker) with a clear down arrow on top. */}
+        <div className="relative">
+          <select {...fieldProps("interest")} className="field appearance-none pr-8">
+            {interestOptions.map((o) => (
+              <option key={o} value={o} className="bg-coal">
+                {o}
+              </option>
+            ))}
+          </select>
+          <ChevronDown
+            aria-hidden
+            strokeWidth={1.75}
+            className="pointer-events-none absolute right-0 top-1/2 h-5 w-5 -translate-y-1/2 text-white"
+          />
+        </div>
         <ErrorText field="interest" />
       </div>
 
