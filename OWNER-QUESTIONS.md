@@ -28,7 +28,7 @@ About 10 minutes. Each answer either confirms a line already on the site, or tel
 16. Is it fair to describe the gym as having "professional equipment", "experienced trainers", "structured training", a "supportive community" and a "clean training environment"? Is there anything you'd rather say instead? *(content.ts → `whyUs`)*
 17. What should someone bring to their first session? Do you require clean indoor shoes? *(FAQ)*
 18. Are hours different on public holidays or festivals? *(FAQ "When is the gym open?")*
-19. What year did the gym open? *(site.ts → `established`)*
+19. What year did the gym open? The logo says "ESTD 2023". Is that right, and may we show it on the site? *(site.ts → `established`, empty until confirmed)*
 20. Do you have an email address, or Facebook and YouTube pages, to show? *(site.ts → `email`, `social`)*
 
 ## For launch (about 2 minutes)
@@ -38,4 +38,5 @@ About 10 minutes. Each answer either confirms a line already on the site, or tel
 23. Do you have members happy to give a short quote, with their written permission? *(site.ts → `testimonials`, hidden until added)*
 24. Who should receive website enquiries: a Google Sheet, an email alert, WhatsApp only? *(README → "Enquiries to a Google Sheet")*
 25. Do you have a domain, or should we buy one (e.g. `.in`)? *(README → "Deploying to Vercel")*
-26. Do you like the tone ("Built by strength. Defined by discipline.") and the black-and-white look? *(content.ts → hero)*
+26. Can you send the original logo file (vector or a large PNG), and give written permission to use it on the site? *(README → Handover checklist, "Logo")*
+27. Do you like the tone ("Built by strength. Defined by discipline.") and the black-and-white look? *(content.ts → hero)*

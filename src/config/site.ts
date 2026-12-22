@@ -53,6 +53,7 @@ type SiteConfig = {
   established: string;
   demoMode: boolean;
   showPhotos: boolean;
+  showLogo: boolean;
 };
 
 /** Live site URL: NEXT_PUBLIC_SITE_URL, else the Vercel production domain, else localhost. */
@@ -132,8 +133,15 @@ export const site: SiteConfig = {
     { label: "YouTube", href: "" },
   ],
 
-  /** Founding year shown in the footer. Empty hides it. */
+  /** Founding year shown in the footer. Empty hides it. Leave empty until the owner confirms it (OWNER-QUESTIONS.md). */
   established: "",
+
+  /**
+   * Logo symbol (public/brand/logo-symbol.png, cut from public/brand/logo-source.jpg) beside the
+   * text in the header and footer. Set to false to go back to the text-only logo.
+   * The favicon stays the original one (src/app/icon.svg): the symbol is unclear at 16px.
+   */
+  showLogo: true,
 
   /**
    * Concept / pitch mode. While true, the footer says "Concept website, not the
