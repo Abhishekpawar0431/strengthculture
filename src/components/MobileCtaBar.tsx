@@ -28,7 +28,10 @@ export function MobileCtaBar() {
       update();
     }, { threshold: 0.05 });
     const sectionObs = new IntersectionObserver((entries) => {
-      for (const e of entries) (e.isIntersecting ? visibleSections.add(e.target) : visibleSections.delete(e.target));
+      for (const e of entries) {
+        if (e.isIntersecting) visibleSections.add(e.target);
+        else visibleSections.delete(e.target);
+      }
       state.ctaSectionVisible = visibleSections.size > 0;
       update();
     }, { rootMargin: "0px 0px -40% 0px" });

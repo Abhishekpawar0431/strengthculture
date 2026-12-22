@@ -9,20 +9,24 @@ import { localityLabel } from "@/lib/business";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
+/** Under "reduce motion" the same animations run instantly. They are never removed: the server renders
+ *  the starting state, so dropping them would leave the hero invisible for those visitors. */
+const instant = { duration: 0 };
+
 export function Hero() {
   const reduce = useReducedMotion();
 
-  const line = (i: number) =>
-    reduce
-      ? {}
-      : {
-          initial: { y: "105%" },
-          animate: { y: "0%" },
-          transition: { duration: 1, delay: 0.25 + i * 0.12, ease },
-        };
+  const line = (i: number) => ({
+    initial: { y: "105%" },
+    animate: { y: "0%" },
+    transition: reduce ? instant : { duration: 1, delay: 0.25 + i * 0.12, ease },
+  });
 
-  const fade = (delay: number) =>
-    reduce ? {} : { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.8, delay, ease } };
+  const fade = (delay: number) => ({
+    initial: { opacity: 0 },
+    animate: { opacity: 1 },
+    transition: reduce ? instant : { duration: 0.8, delay, ease },
+  });
 
   return (
     <section
@@ -32,9 +36,9 @@ export function Hero() {
     >
       <motion.div
         className="absolute inset-0 -z-20"
-        {...(reduce
-          ? {}
-          : { initial: { scale: 1.06, opacity: 0 }, animate: { scale: 1, opacity: 1 }, transition: { duration: 1.8, ease } })}
+        initial={{ scale: 1.06, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={reduce ? instant : { duration: 1.8, ease }}
       >
         <Image
           src={images.hero.src}
@@ -45,7 +49,8 @@ export function Hero() {
           className="object-cover object-[50%_35%] brightness-[1.18] contrast-[1.05] md:object-[50%_45%]"
         />
       </motion.div>
-      {/* Legibility scrim — darkens the lower third where the headline sits */}
+      {/* Legibility: an even dark layer over the whole photo, then a scrim that darkens the lower part where the headline sits */}
+      <div aria-hidden className="absolute inset-0 -z-10 bg-ink/50" />
       <div
         aria-hidden
         className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,#080808_0%,rgba(8,8,8,0.7)_26%,rgba(8,8,8,0.05)_60%,rgba(8,8,8,0.45)_100%)]"
@@ -56,9 +61,9 @@ export function Hero() {
           Strength training gym{localityLabel && ` · ${localityLabel}`}
         </motion.p>
 
-        <h1 id="hero-title" className="display text-[clamp(3.4rem,10.4vw,11.5rem)] text-white">
+        <h1 id="hero-title" className="display text-[clamp(3.4rem,8.4vw,9.25rem)] text-white">
           {hero.lines.map((text, i) => (
-            <span key={text} className={i === 1 ? "block overflow-hidden md:pl-[11vw]" : "block overflow-hidden"}>
+            <span key={text} className={i === 1 ? "block overflow-hidden md:pl-[min(11vw,8rem)]" : "block overflow-hidden"}>
               <motion.span className="block pb-[0.04em]" {...line(i)}>
                 {text}
               </motion.span>

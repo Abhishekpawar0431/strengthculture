@@ -154,7 +154,14 @@ export const whyUs = {
   ],
 };
 
-export const faq: { group: string; items: { q: string; a: string }[] }[] = [
+/**
+ * `askGym: true` answers "Please ask the gym" with a WhatsApp link (or the
+ * contact form), for policies the gym hasn't confirmed yet. Replace with a real
+ * answer and remove the flag once the owner confirms.
+ */
+export type FaqItem = { q: string; a: string; askGym?: boolean };
+
+export const faq: { group: string; items: FaqItem[] }[] = [
   {
     group: "Membership",
     items: [
@@ -164,11 +171,13 @@ export const faq: { group: string; items: { q: string; a: string }[] }[] = [
       },
       {
         q: "Can I visit before I join?",
-        a: "Yes — message us or call, and we'll tell you the current options for seeing the gym and trying a session before you commit.",
+        a: "Please ask the gym.",
+        askGym: true,
       },
       {
         q: "Can I pause my membership?",
-        a: "Pausing depends on the plan you choose. Ask us before you sign up and we'll explain the terms in full.",
+        a: "Please ask the gym.",
+        askGym: true,
       },
     ],
   },

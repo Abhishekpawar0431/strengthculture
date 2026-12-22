@@ -1,8 +1,7 @@
 import Image from "next/image";
-import { images } from "@/config/site";
+import { images, site } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { SectionLabel } from "./ui/SectionLabel";
-import { PlaceholderTag } from "./ui/Placeholder";
 
 /** Layout per tile: an editorial, uneven grid rather than a uniform one. */
 const layout = [
@@ -22,8 +21,6 @@ const sizes = [
 ];
 
 export function Gallery() {
-  const usingPlaceholders = images.gallery.some((g) => g.placeholder);
-
   return (
     <section aria-labelledby="gallery-title" className="border-t border-rule bg-ink py-24 md:py-32">
       <div className="shell">
@@ -34,12 +31,6 @@ export function Gallery() {
               The floor
             </h2>
           </div>
-          {usingPlaceholders && (
-            <p className="flex items-center gap-2 text-sm text-dim">
-              <PlaceholderTag>Placeholder photos</PlaceholderTag>
-              Replace with photos of your own gym.
-            </p>
-          )}
         </div>
 
         <ul className="mt-12 grid grid-cols-2 gap-2 md:mt-14 md:grid-cols-12 md:gap-3">
@@ -60,6 +51,7 @@ export function Gallery() {
             </li>
           ))}
         </ul>
+        {site.demoMode && <p className="mt-4 text-sm text-dim">Sample photos. Your gym&apos;s photos go here.</p>}
       </div>
     </section>
   );

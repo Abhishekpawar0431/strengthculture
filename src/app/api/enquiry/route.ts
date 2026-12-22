@@ -48,7 +48,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, code: "not_configured" }, { status: 503 });
   }
 
-  const { company: _honeypot, ...enquiry } = parsed.data;
+  // Everything except the honeypot field goes to the webhook.
+  const enquiry = { ...parsed.data };
+  delete enquiry.company;
   const secret = process.env.ENQUIRY_WEBHOOK_SECRET?.trim();
   const isAppsScript = webhook.hostname === "script.google.com";
 

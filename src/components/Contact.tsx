@@ -139,7 +139,8 @@ export function Contact() {
             <div className="bg-coal p-6 sm:p-10">
               <h3 className="font-display text-[2rem] font-extrabold uppercase leading-none">Send an enquiry</h3>
               <p className="mt-3 text-sm text-mute">Leave your details and we&apos;ll get back to you.</p>
-              <EnquiryForm />
+              {/* Read at build time: after setting ENQUIRY_WEBHOOK_URL in Vercel, redeploy. */}
+              <EnquiryForm hasWebhook={Boolean(process.env.ENQUIRY_WEBHOOK_URL?.trim())} />
             </div>
           </div>
         </div>

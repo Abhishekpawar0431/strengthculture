@@ -5,6 +5,7 @@ import { enquirySchema, enquiryToText, interestOptions, type Enquiry, type Enqui
 import { INTEREST_EVENT } from "@/lib/interest";
 import { hasWhatsApp, whatsappLink } from "@/lib/whatsapp";
 import { cn } from "@/lib/cn";
+import { WhatsAppIcon } from "./ui/WhatsAppIcon";
 import { site } from "@/config/site";
 
 type Status =
@@ -29,7 +30,14 @@ function validate(values: Enquiry): Errors {
   return errors;
 }
 
-export function EnquiryForm() {
+/**
+ * With a webhook (ENQUIRY_WEBHOOK_URL), enquiries are posted to /api/enquiry.
+ * Without one, the form becomes "Send on WhatsApp": it validates, then opens
+ * WhatsApp with the details filled in. It never says "sent", because the
+ * visitor still has to press send in WhatsApp.
+ */
+export function EnquiryForm({ hasWebhook }: { hasWebhook: boolean }) {
+  const whatsappOnly = !hasWebhook && hasWhatsApp;
   const [values, setValues] = useState<Enquiry>(empty);
   const [errors, setErrors] = useState<Errors>({});
   const [touched, setTouched] = useState<Partial<Record<EnquiryField, boolean>>>({});
@@ -67,6 +75,14 @@ export function EnquiryForm() {
     if (Object.keys(found).length) {
       const first = Object.keys(found)[0];
       formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+      return;
+    }
+
+    if (whatsappOnly) {
+      // Opened straight from the click, so pop-up blockers allow it.
+      const link = whatsappLink(enquiryToText(values))!;
+      setStatus({ kind: "whatsapp", link });
+      window.open(link, "_blank", "noopener,noreferrer");
       return;
     }
 
@@ -185,10 +201,15 @@ export function EnquiryForm() {
         </Label>
         <textarea
           {...fieldProps("message")}
+          aria-describedby={
+            [touched.message && errors.message ? "enquiry-message-error" : "", "enquiry-message-hint"].filter(Boolean).join(" ")
+          }
           rows={4}
           className="field resize-y"
-          placeholder="Your goals, experience, or the best time to call you"
         />
+        <p id="enquiry-message-hint" className="mt-2 text-xs text-dim">
+          Your goals, experience, or the best time to call you.
+        </p>
         <ErrorText field="message" />
       </div>
 
@@ -200,7 +221,16 @@ export function EnquiryForm() {
 
       <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
         <button type="submit" disabled={status.kind === "sending"} className={cn("btn btn-primary", status.kind === "sending" && "opacity-70")}>
-          {status.kind === "sending" ? "Sending…" : "Send enquiry"}
+          {whatsappOnly ? (
+            <>
+              <WhatsAppIcon className="h-[18px] w-[18px]" />
+              Send on WhatsApp
+            </>
+          ) : status.kind === "sending" ? (
+            "Sending…"
+          ) : (
+            "Send enquiry"
+          )}
         </button>
         <p className="text-xs text-dim">We only use your details to reply to this enquiry.</p>
       </div>

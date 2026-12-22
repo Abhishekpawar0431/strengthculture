@@ -9,6 +9,26 @@ import { whatsappLink } from "@/lib/whatsapp";
 import { cn } from "@/lib/cn";
 import { SectionLabel } from "./ui/SectionLabel";
 
+/** "Ask on WhatsApp" with the question prefilled, or the contact form when WhatsApp isn't set up. */
+function AskGymLink({ question }: { question: string }) {
+  const wa = whatsappLink(`Hi, I have a question about The Strength Culture: ${question}`);
+  const className = "text-white underline decoration-white underline-offset-4";
+  return (
+    <>
+      {" "}
+      {wa ? (
+        <a href={wa} target="_blank" rel="noopener noreferrer" className={className}>
+          Ask on WhatsApp
+        </a>
+      ) : (
+        <Link href="/#contact" className={className}>
+          Send us a message
+        </Link>
+      )}
+    </>
+  );
+}
+
 export function Faq() {
   const [open, setOpen] = useState<string | null>(null);
   const reduce = useReducedMotion();
@@ -76,7 +96,10 @@ export function Faq() {
                             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                             className="overflow-hidden"
                           >
-                            <p className="max-w-[62ch] pb-6 pr-10 leading-relaxed text-mute">{item.a}</p>
+                            <p className="max-w-[62ch] pb-6 pr-10 leading-relaxed text-mute">
+                              {item.a}
+                              {item.askGym && <AskGymLink question={item.q} />}
+                            </p>
                           </motion.div>
                         )}
                       </AnimatePresence>

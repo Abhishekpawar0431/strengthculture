@@ -4,6 +4,7 @@ Marketing site for The Strength Culture gym. Built with Next.js 15 (App Router),
 
 ## Contents
 
+1. [Handover checklist](#handover-checklist)
 1. [Run it](#run-it)
 2. [Setup checklist](#setup-checklist)
 3. [Photos the gym must supply](#photos-the-gym-must-supply)
@@ -12,6 +13,18 @@ Marketing site for The Strength Culture gym. Built with Next.js 15 (App Router),
 6. [Local SEO](#local-seo)
 7. [Deploying to Vercel](#deploying-to-vercel)
 8. [Structure and design notes](#structure-and-design-notes)
+
+## Handover checklist
+
+The site is currently a **concept demo** (`demoMode: true`). Before handing it over as the gym's official site:
+
+- [ ] **WhatsApp number:** `NEXT_PUBLIC_WHATSAPP_NUMBER` is set to a demo number (`.env.local`). Replace it with the gym's number in `.env.local` and in Vercel → Settings → Environment Variables, **then redeploy**. The number is built into the pages, so it only changes after a new deploy.
+- [ ] **Photos:** replace the images in `public/images/` with the gym's own ([sizes below](#photos-the-gym-must-supply)), and update `CREDITS.md` if any sample photos remain.
+- [ ] **Owner questions:** go through `OWNER-QUESTIONS.md` with the owner and update the copy to match the answers.
+- [ ] **Prices, trainers, testimonials, email:** fill them in once the gym confirms them ([Setup checklist](#setup-checklist)).
+- [ ] **Enquiries:** set up the Google Sheet and `ENQUIRY_WEBHOOK_URL` ([guide](#enquiries-to-a-google-sheet)), then redeploy.
+- [ ] **Domain:** connect it and set `NEXT_PUBLIC_SITE_URL` ([guide](#deploying-to-vercel)).
+- [ ] **Go live:** set `demoMode: false` in `src/config/site.ts` **only after the gym approves**, then redeploy. This removes the "Concept website" and "Sample photos" lines and allows search engines to index the site.
 
 ## Run it
 
@@ -120,7 +133,7 @@ That example displays as "Monday to Saturday: 5:30 AM – 11:00 AM, 4:00 PM – 
 
 - [ ] `established`: the founding year for the footer (empty hides it).
 - [ ] Gallery captions in `images.gallery` (e.g. "Cardio deck"): change them to match the gym's real areas.
-- [ ] FAQ answers in `src/config/content.ts` → `faq`: check them against the gym's real policies (trial sessions, pausing, holidays).
+- [ ] FAQ answers in `src/config/content.ts` → `faq`: check them against the gym's real policies. Answers marked `askGym: true` show "Please ask the gym." with a WhatsApp link; replace them with the real answer and remove the flag once confirmed.
 - [ ] Brand copy (hero, about, programs, why choose us) in `src/config/content.ts`.
 - [ ] Photos: see the next section.
 
@@ -154,7 +167,7 @@ Photos are served as they are (there is no resizing service), so **export at the
 
 Every person in a photo must have agreed to appear on the website. Use photos the gym supplies and has the rights to; don't copy them from Instagram or Google.
 
-When the gallery photos are real, set `placeholder: false` on each item in `images.gallery`; the "Placeholder photos" tag above the gallery disappears once all five are done.
+While `demoMode` is on, a small line under the gallery reads "Sample photos. Your gym's photos go here." It disappears when `demoMode` is set to `false`.
 
 ---
 
@@ -164,9 +177,12 @@ The contact form validates in the browser and again on the server (`src/app/api/
 
 What a visitor sees:
 
-- **Webhook set and working:** "Enquiry sent".
-- **No webhook, or the Sheet can't be reached:** the enquiry opens in WhatsApp, prefilled, and the visitor just presses send (needs `NEXT_PUBLIC_WHATSAPP_NUMBER`).
+- **Webhook set and working:** the button says "Send enquiry", and the visitor sees "Enquiry sent".
+- **Webhook set but the Sheet can't be reached:** the enquiry opens in WhatsApp, prefilled, and the visitor just presses send.
+- **No webhook, WhatsApp number set:** the button says **"Send on WhatsApp"**. The form checks the details, then opens WhatsApp with them filled in. It never says "sent", because the visitor still has to press send.
 - **Neither configured:** a message asking them to try again or call. Set at least one before launch.
+
+Whether a webhook is set is decided when the site is built, so redeploy after adding or changing `ENQUIRY_WEBHOOK_URL`.
 
 ### 1. Create the Sheet
 

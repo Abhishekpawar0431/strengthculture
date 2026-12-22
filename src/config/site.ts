@@ -173,7 +173,7 @@ export const plans: Plan[] = [
     term: "per month",
     price: null,
     note: "For getting started, or training around a changing schedule.",
-    includes: ["Full gym floor access", "Locker room access", "Inclusions to be confirmed"],
+    includes: ["Full gym floor access"],
     placeholder: true,
     paymentUrl: "",
   },
@@ -183,7 +183,7 @@ export const plans: Plan[] = [
     term: "for 3 months",
     price: null,
     note: "Long enough to follow a full training block and see it through.",
-    includes: ["Full gym floor access", "Locker room access", "Inclusions to be confirmed"],
+    includes: ["Full gym floor access"],
     recommended: true,
     placeholder: true,
     paymentUrl: "",
@@ -194,7 +194,7 @@ export const plans: Plan[] = [
     term: "for 12 months",
     price: null,
     note: "For members who already know this is part of their week.",
-    includes: ["Full gym floor access", "Locker room access", "Inclusions to be confirmed"],
+    includes: ["Full gym floor access"],
     placeholder: true,
     paymentUrl: "",
   },
@@ -268,8 +268,7 @@ export const testimonials: Testimonial[] = [
  * Every photo is a local file in /public/images. The files shipped with the
  * site are labelled placeholders: replace each one with a photo of the gym,
  * keeping the same file name, and update its `alt` to describe the new photo.
- * Set a gallery item's `placeholder` to false once its photo is real; the
- * "Placeholder photos" tag above the gallery disappears when all are.
+ * While demoMode is on, a line under the gallery says the photos are samples.
  * Sizes for each file are listed in the README. Use photos the gym supplies
  * and has the rights to; do not copy photos from Instagram or Google.
  */
@@ -291,10 +290,10 @@ export const images = {
     alt: "Equipment on the gym floor at The Strength Culture",
   },
   gallery: [
-    { src: "/images/gallery-1.jpg", alt: "Free weights area", caption: "Free weights", placeholder: true },
-    { src: "/images/gallery-2.jpg", alt: "Dumbbell rack", caption: "Dumbbell rack", placeholder: true },
-    { src: "/images/gallery-3.jpg", alt: "Lifting platform", caption: "Lifting platform", placeholder: true },
-    { src: "/images/gallery-4.jpg", alt: "Cardio area", caption: "Cardio deck", placeholder: true },
-    { src: "/images/gallery-5.jpg", alt: "Conditioning area", caption: "Conditioning", placeholder: true },
+    { src: "/images/gallery-1.jpg", alt: "Free weights area", caption: "Free weights" },
+    { src: "/images/gallery-2.jpg", alt: "Dumbbell rack", caption: "Dumbbell rack" },
+    { src: "/images/gallery-3.jpg", alt: "Lifting platform", caption: "Lifting platform" },
+    { src: "/images/gallery-4.jpg", alt: "Cardio area", caption: "Cardio deck" },
+    { src: "/images/gallery-5.jpg", alt: "Conditioning area", caption: "Conditioning" },
   ],
 } as const;
