@@ -88,12 +88,30 @@ export function SiteFooter() {
           )}
         </div>
 
-        <p
+        {/*
+          Faint wordmark, sized to the footer content width. The viewBox is the measured ink box of
+          "STRENGTH CULTURE" in Big Shoulders Display 800 at 1000px (x 15.6 to 6528.4, 812.5 above to
+          15.6 below the baseline), plus 40 units above and below. textLength pins the advance width,
+          so a late-loading or fallback font is fitted to the same width instead of spilling out.
+        */}
+        <svg
           aria-hidden
-          className="display mt-20 select-none overflow-hidden whitespace-nowrap text-[min(14.5vw,12.6rem)] leading-[0.8] text-white/[0.06] md:mt-24"
+          focusable="false"
+          viewBox="15.625 -852.5 6512.75 908.125"
+          className="mt-20 block h-auto w-full select-none overflow-visible text-white/[0.06] md:mt-24"
         >
-          Strength Culture
-        </p>
+          <text
+            x="0"
+            y="0"
+            textLength="6550.5"
+            lengthAdjust="spacingAndGlyphs"
+            fill="currentColor"
+            fontSize="1000"
+            className="font-display font-extrabold"
+          >
+            STRENGTH CULTURE
+          </text>
+        </svg>
 
         <div className="mt-8 flex flex-col gap-3 border-t border-rule pt-6 text-sm text-dim sm:flex-row sm:justify-between">
           <div className="space-y-1">
